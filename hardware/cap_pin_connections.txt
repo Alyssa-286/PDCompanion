@@ -1,0 +1,242 @@
+============================================
+PD SAFECAP - CAP MODULE PIN CONNECTIONS
+============================================
+
+This document shows how to wire the ESP32 cap module.
+Follow these connections carefully!
+
+IMPORTANT: Always double-check before powering on!
+- ESP32 operates at 3.3V logic
+- Connect all GND pins together
+- Use a breadboard for prototyping
+
+============================================
+COMPONENT 1: MPU6050 (Accelerometer/Gyro)
+============================================
+
+MPU6050 Pin  →  ESP32 Pin  →  Notes
+-------------|-------------|--------
+VCC          →  3.3V        →  Power (NOT 5V!)
+GND          →  GND         →  Ground
+SDA          →  GPIO 21     →  I2C Data
+SCL          →  GPIO 22     →  I2C Clock
+AD0          →  GND         →  Sets I2C address to 0x68
+INT          →  (not used)  →  Optional interrupt pin
+
+Notes:
+- Make sure connections are secure
+- Use short wires to reduce noise
+- MPU6050 must be mounted firmly in cap
+- Position at forehead/temple area for best fall detection
+
+============================================
+COMPONENT 2: SOS Button
+============================================
+
+Button Pin   →  ESP32 Pin     →  Notes
+-------------|-----------------|--------
+One side     →  GPIO 13        →  Input pin
+Other side   →  GND            →  Ground
+(optional)   →  10kΩ to 3.3V   →  External pull-up (or use internal)
+
+Circuit:
+                3.3V
+                 |
+             10kΩ resistor (optional - ESP32 has internal pull-up)
+                 |
+    GPIO 13 -----+-----[Button]-----GND
+
+Notes:
+- Button connects GPIO 13 to GND when pressed
+- Internal pull-up resistor is enabled in code
+- Mount button on cap brim for easy access
+
+============================================
+COMPONENT 3: Buzzer
+============================================
+
+Buzzer Pin   →  ESP32 Pin  →  Notes
+-------------|-------------|--------
+Positive (+) →  GPIO 14     →  Signal pin
+Negative (-) →  GND         →  Ground
+
+For Active Buzzer:
+- Can be driven directly by GPIO
+- Produces tone when pin is HIGH
+
+For Passive Buzzer (recommended):
+- Controlled by PWM (tone() function)
+- Can produce different frequencies
+- Better for alerts
+
+Notes:
+- If buzzer is too loud, add a small resistor (100-220Ω)
+- Make sure buzzer doesn't drain too much current (< 30mA)
+
+============================================
+COMPONENT 4: Status LED
+============================================
+
+LED          →  ESP32 Pin     →  Notes
+-------------|-----------------|--------
+Built-in LED →  GPIO 2         →  On-board LED (easiest)
+
+OR for external LED:
+
+LED Anode (+) → GPIO 2 ------[220Ω resistor]------ 3.3V
+LED Cathode (-) → GND
+
+Notes:
+- Built-in LED is easiest for prototyping
+- For cap mounting, use small external LED
+- Resistor prevents LED burnout
+
+============================================
+COMPONENT 5: Battery & Power
+============================================
+
+Component    →  Connection      →  Notes
+-------------|------------------|--------
+LiPo Battery →  ESP32 BAT/VIN   →  3.7V LiPo
+Battery GND  →  ESP32 GND       →  Common ground
+USB Cable    →  ESP32 USB port  →  For programming & charging
+
+Recommended: TP4056 Charging Module
+- Protects battery from overcharge/discharge
+- Allows safe USB charging
+- Status LEDs for charging indication
+
+TP4056 Wiring:
+  USB IN+ → TP4056 IN+
+  USB IN- → TP4056 IN-
+  TP4056 B+ → Battery +
+  TP4056 B- → Battery -
+  TP4056 OUT+ → ESP32 VIN
+  TP4056 OUT- → ESP32 GND
+
+Notes:
+- NEVER connect battery backwards!
+- Use 500-1000mAh LiPo for 6-8 hour runtime
+- Keep battery away from metal objects
+- Insulate battery with heat shrink or tape
+
+============================================
+COMPLETE PIN SUMMARY
+============================================
+
+ESP32 Pin  | Function        | Connected To
+-----------|-----------------|------------------
+GPIO 21    | I2C SDA         | MPU6050 SDA
+GPIO 22    | I2C SCL         | MPU6050 SCL
+GPIO 13    | Button Input    | SOS Button
+GPIO 14    | Buzzer Output   | Buzzer +
+GPIO 2     | LED Output      | Built-in LED
+3.3V       | Power Output    | MPU6050 VCC, Pull-ups
+GND        | Ground          | All GND connections
+VIN/BAT    | Battery Input   | LiPo + (via TP4056)
+
+============================================
+ASSEMBLY TIPS
+============================================
+
+1. BREADBOARD PROTOTYPING:
+   - Build on breadboard first
+   - Test all components individually
+   - Upload code and verify serial output
+
+2. CAP MOUNTING:
+   - Use detachable project box
+   - Attach with velcro to cap sweatband
+   - Keep battery at rear for balance
+   - Use foam padding for comfort
+
+3. WATERPROOFING:
+   - Use IP65 rated project box
+   - Seal USB port with rubber plug
+   - Keep connections dry
+
+4. CABLE MANAGEMENT:
+   - Use short wires inside cap
+   - Secure with hot glue or zip ties
+   - Avoid stress on solder joints
+
+5. TESTING:
+   - Test SOS button response
+   - Shake cap gently - should detect motion
+   - Check Serial Monitor for data
+   - Verify buzzer works
+
+============================================
+TROUBLESHOOTING
+============================================
+
+Problem: MPU6050 not detected
+Fix: 
+  - Check I2C wiring (SDA/SCL)
+  - Verify 3.3V power
+  - Try running I2C scanner sketch
+  - Check I2C address (should be 0x68)
+
+Problem: Button doesn't work
+Fix:
+  - Check button wiring
+  - Test button continuity with multimeter
+  - Verify GPIO 13 is INPUT_PULLUP mode
+
+Problem: Buzzer doesn't sound
+Fix:
+  - Check polarity (+ to GPIO, - to GND)
+  - Verify GPIO 14 is OUTPUT mode
+  - Test with simple digitalWrite(14, HIGH)
+
+Problem: ESP32 won't upload code
+Fix:
+  - Hold BOOT button during upload
+  - Check USB cable (needs data lines)
+  - Select correct COM port
+  - Try different USB port
+
+Problem: Device keeps resetting
+Fix:
+  - Battery voltage too low
+  - Bad power connection
+  - Short circuit somewhere
+  - Check with multimeter
+
+============================================
+SAFETY WARNINGS
+============================================
+
+⚠️  ALWAYS disconnect power before wiring
+⚠️  Check polarity before connecting battery
+⚠️  Never short LiPo battery terminals
+⚠️  Don't leave charging battery unattended
+⚠️  Keep battery temperature < 60°C
+⚠️  Dispose of damaged batteries properly
+⚠️  Insulate all exposed metal connections
+⚠️  Test thoroughly before wearing device
+
+============================================
+OPTIONAL COMPONENTS (Stretch Goals)
+============================================
+
+COMPONENT: RGB LED Strip (WS2812B)
+Pin: GPIO 25 → LED Data In
+Purpose: Visual status/social signaling
+
+COMPONENT: Vibration Motor
+Pin: GPIO 26 → Motor driver
+Purpose: Silent alerts
+
+COMPONENT: Microphone (MAX9814)
+Pin: GPIO 34 (ADC) → Mic OUT
+Purpose: Voice features, fall detection confirmation
+
+============================================
+
+For more help, see:
+- ESP32 pinout diagram online
+- MPU6050 datasheet
+- hardware/README.md
+
+Good luck with your build! 🔧

@@ -1,0 +1,1 @@
+Place trained model files in this folder (e.g., .pkl, .onnx, .tflite). Use Git LFS or external storage for large files.

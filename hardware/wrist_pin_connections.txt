@@ -1,0 +1,380 @@
+============================================
+PD SAFECAP - WRIST MODULE PIN CONNECTIONS
+============================================
+
+Wrist module wiring guide for ESP32-C3 or ESP32
+
+IMPORTANT NOTES:
+- Wrist module is smaller and lighter than cap
+- Uses BLE mode to save power (optional)
+- Must be comfortable for all-day wear
+- Sensor must be on top of wrist for accurate tremor detection
+
+============================================
+COMPONENT 1: MPU6050 (Tremor Sensor)
+============================================
+
+MPU6050 Pin  →  ESP32 Pin  →  Notes
+-------------|-------------|--------
+VCC          →  3.3V        →  Power supply
+GND          →  GND         →  Ground
+SDA          →  GPIO 21     →  I2C Data (or GPIO 8 on ESP32-C3)
+SCL          →  GPIO 22     →  I2C Clock (or GPIO 9 on ESP32-C3)
+AD0          →  GND         →  I2C address = 0x68
+INT          →  (optional)  →  Can use for motion detection
+
+Notes:
+- Mount MPU6050 on TOP of wrist (not bottom)
+- Secure firmly to prevent movement artifacts
+- Orient with X-axis along arm
+- Keep sensor level with hand
+
+Orientation Guide:
+  [Hand/Fingers]
+        ↑
+    [MPU6050]  ← Mount here (top of wrist)
+        |
+    [Arm/Elbow]
+
+============================================
+COMPONENT 2: Medication Button (Optional)
+============================================
+
+Button Pin   →  ESP32 Pin  →  Notes
+-------------|-------------|--------
+One side     →  GPIO 13     →  Input (or GPIO 5 on C3)
+Other side   →  GND         →  Ground
+
+Circuit:
+                3.3V
+                 |
+             Internal Pull-up (enabled in code)
+                 |
+    GPIO 13 -----+-----[Button]-----GND
+
+Purpose:
+- Patient presses to acknowledge medication taken
+- Helps track medication adherence
+- Correlates tremor with medication timing
+
+Notes:
+- Use small tactile button
+- Mount on side of wrist band for easy access
+- Optional - can be omitted for simpler build
+
+============================================
+COMPONENT 3: Status LED
+============================================
+
+LED Type     →  Connection    →  Notes
+-------------|-----------------|--------
+Built-in LED →  GPIO 2 (C3)   →  Easiest option
+             or GPIO 8 (ESP32)
+
+For tiny external LED:
+  LED Anode (+) → GPIO 2 → [220Ω] → 3.3V
+  LED Cathode (-) → GND
+
+Notes:
+- Keep LED small for wrist mounting
+- Or skip LED entirely for minimal design
+- Can use low-power blinking for status
+
+============================================
+COMPONENT 4: Power Supply
+============================================
+
+Component       →  Connection    →  Notes
+----------------|-----------------|--------
+Small LiPo      →  VIN/BAT       →  200-500mAh battery
+Battery GND     →  GND           →  Common ground
+TP4056 Module   →  (optional)    →  For USB charging
+
+Battery Size Guide:
+- 200mAh: ~8 hours (BLE mode)
+- 350mAh: ~12 hours (BLE mode)
+- 500mAh: ~16 hours (BLE mode)
+- Wi-Fi mode: ~50% less battery life
+
+Recommended Setup:
+  USB → TP4056 → Small LiPo → ESP32-C3
+
+TP4056 Micro Charging Board:
+  - Very small form factor
+  - Perfect for wearables
+  - ~$1-2 per unit
+  - Built-in protection
+
+Notes:
+- Use smallest battery that fits your needs
+- ESP32-C3 is more power-efficient than ESP32
+- Consider coin cell for ultra-minimal design (CR2032)
+
+============================================
+COMPLETE PIN SUMMARY
+============================================
+
+ESP32 Pin    | Function        | Connected To
+-------------|-----------------|------------------
+GPIO 21/8    | I2C SDA         | MPU6050 SDA
+GPIO 22/9    | I2C SCL         | MPU6050 SCL
+GPIO 13/5    | Button Input    | Med button (optional)
+GPIO 2/8     | LED Output      | Status LED
+3.3V         | Power Output    | MPU6050 VCC
+GND          | Ground          | All GND
+VIN/BAT      | Battery Input   | LiPo battery
+
+Note: GPIO numbers vary between ESP32 and ESP32-C3
+Check your specific board pinout!
+
+============================================
+ESP32-C3 SPECIFIC NOTES
+============================================
+
+The ESP32-C3 is RECOMMENDED for wrist module because:
+✓ Smaller size (perfect for wearables)
+✓ Lower power consumption
+✓ Built-in USB (no USB-UART chip needed)
+✓ BLE 5.0 support
+✓ Cheaper than full ESP32
+
+Pin Differences:
+  I2C SDA: GPIO 8 (default)
+  I2C SCL: GPIO 9 (default)
+  Built-in LED: GPIO 8
+  Button: GPIO 5 or GPIO 6
+
+Update code for ESP32-C3:
+  #define MPU_SDA_PIN 8
+  #define MPU_SCL_PIN 9
+  #define MED_BUTTON_PIN 5
+
+============================================
+WRIST BAND ASSEMBLY
+============================================
+
+Option 1: Sport Wrist Band
+- Buy adjustable sport wristband
+- Cut small pocket for electronics
+- Sew or glue to secure
+- Use velcro for detachable electronics
+
+Option 2: 3D Printed Case
+- Design slim case for ESP32-C3 + MPU6050
+- Mount on standard watch band
+- STL files: (create and share in repo)
+
+Option 3: Fabric Sleeve
+- Sew fabric sleeve
+- Add elastic for snug fit
+- Pocket for electronics
+- Washable (remove electronics first)
+
+Placement:
+  [Fingers] → [Hand] → [DEVICE on wrist] → [Forearm]
+                         ↑
+                    Place here: 2-3cm from hand
+                    Top side of wrist
+
+Tips:
+- Device should not rotate during use
+- Tight enough to stay in place
+- Loose enough for circulation
+- Sensor flush against skin/band
+
+============================================
+POWER OPTIMIZATION (Important!)
+============================================
+
+The wrist module runs continuously, so battery life matters!
+
+1. REDUCE SAMPLE RATE (if possible):
+   - 50 Hz instead of 100 Hz
+   - Still captures 3-7 Hz tremor
+   - Doubles battery life
+
+2. USE DEEP SLEEP:
+   - Sleep between measurements
+   - Wake every 5-10 seconds
+   - Measure for 2 seconds, sleep 3-8 seconds
+
+3. USE BLE INSTEAD OF WI-FI:
+   - BLE: ~10-20 mA active, <1 mA sleep
+   - Wi-Fi: ~100-200 mA active
+   - 5-10x better battery life with BLE
+
+4. DISABLE UNUSED PERIPHERALS:
+   - Turn off LED when not needed
+   - Disable Bluetooth when using Wi-Fi
+
+5. LOWER CPU FREQUENCY:
+   - 80 MHz instead of 240 MHz
+   - Still fast enough for sensor reading
+
+Example deep sleep code:
+  esp_sleep_enable_timer_wakeup(5 * 1000000); // 5 seconds
+  esp_deep_sleep_start();
+
+============================================
+TESTING PROCEDURE
+============================================
+
+Step 1: Bench Test
+□ Connect to computer via USB
+□ Upload firmware
+□ Open Serial Monitor (115200 baud)
+□ Verify MPU6050 detected
+□ Move sensor, check readings
+
+Step 2: Tremor Simulation
+□ Hold sensor and shake hand 4-6 Hz
+□ Should see "TREMOR DETECTED" messages
+□ Adjust thresholds if needed
+
+Step 3: Wearable Test
+□ Mount in wrist band
+□ Wear normally for 10 minutes
+□ Should NOT trigger false alarms
+□ Try deliberate tremor simulation
+
+Step 4: Battery Test
+□ Disconnect USB, run on battery
+□ Monitor for 1 hour
+□ Check battery voltage periodically
+□ Should last 8+ hours
+
+Step 5: Integration Test
+□ Ensure data reaches backend
+□ Check dashboard shows tremor data
+□ Test medication button (if installed)
+
+============================================
+CALIBRATION GUIDE
+============================================
+
+Each person has different baseline movement.
+Calibration improves accuracy!
+
+Method 1: Rest Baseline
+1. Have patient rest arm on table
+2. Record 30 seconds of data
+3. Calculate average and variance
+4. Set threshold = baseline + 2*variance
+
+Method 2: Activity Baseline
+1. Record normal daily activities
+2. Typing, eating, drinking
+3. Find max non-tremor amplitude
+4. Set threshold slightly above
+
+Method 3: Medication Response
+1. Record tremor before medication
+2. Record 1 hour after medication
+3. Compare to validate detection
+
+============================================
+TROUBLESHOOTING
+============================================
+
+Problem: False tremor detections
+Fix:
+  - Band too loose (movement artifacts)
+  - Increase TREMOR_THRESHOLD
+  - Check sensor mounting
+  - Ensure sensor is flat against wrist
+
+Problem: Missing real tremors
+Fix:
+  - Decrease TREMOR_THRESHOLD
+  - Check sensor orientation
+  - Verify frequency range (3-7 Hz)
+  - Test with known tremor
+
+Problem: Battery drains too fast
+Fix:
+  - Implement deep sleep
+  - Reduce sample rate
+  - Use BLE instead of Wi-Fi
+  - Check for shorts/bad connections
+
+Problem: Uncomfortable to wear
+Fix:
+  - Use softer band material
+  - Reduce device weight
+  - Round off sharp edges
+  - Add padding
+
+Problem: Data not sending
+Fix:
+  - Check Wi-Fi credentials
+  - Verify backend URL
+  - Test with Serial Monitor
+  - Confirm API endpoint accepts POST
+
+============================================
+OPTIONAL ENHANCEMENTS
+============================================
+
+Enhancement 1: Heart Rate Monitor
+- Add MAX30102 sensor
+- Connects via I2C (same bus as MPU6050)
+- Measures pulse and SpO2
+- Useful for overall health tracking
+
+Enhancement 2: Haptic Feedback
+- Add small vibration motor
+- Medication reminders
+- Tremor onset alerts
+- GPIO 12 → Motor driver
+
+Enhancement 3: E-Ink Display
+- Show time, tremor status
+- Ultra-low power
+- Always-on display
+- SPI interface
+
+Enhancement 4: Grip Sensor
+- Pressure sensor on palm side
+- Measures grip strength
+- Indicator of motor function
+
+============================================
+SAFETY & COMFORT
+============================================
+
+⚠️  Ensure band isn't too tight (circulation)
+⚠️  No sharp edges on enclosure
+⚠️  Battery must be protected from puncture
+⚠️  Waterproof for hand washing
+⚠️  Skin-safe materials only
+⚠️  Lightweight (< 50g total)
+⚠️  Easy on/off for daily wear
+
+============================================
+BLE MODE SETUP (Advanced)
+============================================
+
+For phone-based connectivity:
+
+Wrist → BLE → Phone App → Backend
+
+Advantages:
+- Much better battery life
+- No Wi-Fi needed
+- Works anywhere with phone
+
+Setup:
+1. Enable BLE in firmware
+2. Create unique device UUID
+3. Advertise tremor service
+4. Phone app reads BLE data
+5. App forwards to backend via cellular
+
+See: hardware/ble_mode_example.ino (TODO)
+
+============================================
+
+Questions? Check hardware/README.md
+or docs/hardware-assembly-guide.md
+
+Happy building! 💪🔧

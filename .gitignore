@@ -1,0 +1,151 @@
+# ============================================
+# PD SafeCap - Git Ignore File
+# ============================================
+# This file tells Git which files/folders to ignore
+# (not track in version control)
+
+# ====================
+# Environment & Secrets
+# ====================
+.env
+.env.local
+.env.development
+.env.production
+*.env
+config.local.js
+
+# Never commit your API keys, passwords, or secrets!
+# Always use .env files and keep them in .gitignore
+
+# ====================
+# Node.js (Backend & Frontend)
+# ====================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+.pnpm-debug.log*
+
+# ====================
+# Python (AI Engine)
+# ====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Jupyter notebooks (if you use them for testing)
+.ipynb_checkpoints
+
+# ====================
+# Machine Learning
+# ====================
+# Don't commit large model files to Git
+# Use Git LFS or cloud storage instead
+*.h5
+*.pkl
+*.pth
+*.onnx
+*.tflite
+*.pb
+models/trained/
+datasets/raw/
+*.csv
+*.parquet
+
+# But keep placeholder model files
+!models/placeholder.txt
+
+# ====================
+# IDE & Editor Files
+# ====================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ====================
+# Build & Distribution
+# ====================
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# React build output
+client/build/
+
+# ====================
+# Logs & Databases
+# ====================
+*.log
+logs/
+*.sqlite
+*.db
+
+# ====================
+# Hardware (Arduino/PlatformIO)
+# ====================
+.pio/
+.clang_complete
+.gcc-flags.json
+
+# ====================
+# Testing
+# ====================
+coverage/
+.coverage
+*.cover
+.pytest_cache/
+.jest/
+
+# ====================
+# Temporary Files
+# ====================
+*.tmp
+*.temp
+*.bak
+*.swp
+.cache/
+
+# ====================
+# OS Generated Files
+# ====================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# ====================
+# Documentation Build
+# ====================
+docs/_build/
+site/
+
+# ====================
+# Deployment
+# ====================
+.vercel
+.netlify
+
+# ====================
+# Hardware Debug Files
+# ====================
+hardware/*.bin
+hardware/*.hex
+hardware/*.elf

@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "PD SafeCap API (MVP)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "http://localhost:5000/health" }
+    },
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "http://localhost:5000/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"+1234567890\",\n  \"role\": \"patient\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "http://localhost:5000/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Sensor - Tremor Event",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "http://localhost:5000/api/sensor/event",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deviceId\": \"wrist_001\",\n  \"patientId\": \"patient_001\",\n  \"type\": \"tremor\",\n  \"features\": { \n    \"rms\": 0.25, \n    \"peak_freq\": 4.5, \n    \"peak_power\": 0.35 \n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Sensor - Fall Event",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "url": "http://localhost:5000/api/sensor/event",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deviceId\": \"cap_001\",\n  \"patientId\": \"patient_001\",\n  \"type\": \"fall\",\n  \"features\": { \n    \"accel_magnitude\": 3.1, \n    \"motion_variance\": 0.02 \n  }\n}"
+        }
+      }
+    }
+  ]
+}

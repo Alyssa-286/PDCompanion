@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global styles: keep it minimal for hackathon */
+body { @apply text-gray-800; }
