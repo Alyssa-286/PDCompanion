@@ -46,6 +46,7 @@ const logger = require('./utils/logger');
 const connectDB = require('./config/database');
 const errorHandler = require('./middleware/errorHandler');
 
+const a=6;
 // Import route files
 const authRoutes = require('./routes/auth');
 const sensorRoutes = require('./routes/sensor');
