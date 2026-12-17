@@ -1,5 +1,3 @@
-
-
 ````markdown
 # 🤝 Contributing to PDCompanion
 
@@ -11,27 +9,29 @@ This document will guide contributors on how to properly work with our codebase.
 ## 🧠 Project Overview
 
 **PDCompanion** is a hybrid IoT + AI platform with two devices:
-- 🧢 **Smart PD Cap** — detects falls, emergencies, and sends SOS alerts.  
+
+- 🧢 **Smart PD Cap** — detects falls, emergencies, and sends SOS alerts.
 - ⌚ **Smart Wristband** — monitors tremors and motor activity for clinical tracking.
 
 All data flows into a **cloud-based MERN dashboard** for:
-- Patients and Caretakers  
-- Real-time monitoring  
-- Alerts, statistics, community, and AI insights  
+
+- Patients and Caretakers
+- Real-time monitoring
+- Alerts, statistics, community, and AI insights
 
 ---
 
 ## 🧩 Tech Stack
 
-| Layer | Technologies |
-|--------|---------------|
-| **Frontend** | React + Tailwind CSS |
-| **Backend** | Node.js + Express.js |
-| **Database** | MongoDB (Atlas) |
-| **AI/ML** | TensorFlow / Scikit-learn models |
-| **IoT Hardware** | ESP32, MPU6050, Pulse Sensor, DHT22, Buzzer |
-| **Communication** | MQTT / BLE + Cloud API |
-| **Dashboard Deployment** | Render / Vercel |
+| Layer                    | Technologies                                |
+| ------------------------ | ------------------------------------------- |
+| **Frontend**             | React + Tailwind CSS                        |
+| **Backend**              | Node.js + Express.js                        |
+| **Database**             | MongoDB (Atlas)                             |
+| **AI/ML**                | TensorFlow / Scikit-learn models            |
+| **IoT Hardware**         | ESP32, MPU6050, Pulse Sensor, DHT22, Buzzer |
+| **Communication**        | MQTT / BLE + Cloud API                      |
+| **Dashboard Deployment** | Render / Vercel                             |
 
 ---
 
@@ -40,9 +40,11 @@ All data flows into a **cloud-based MERN dashboard** for:
 Follow these steps **exactly** to keep our main branch clean and reviewable.
 
 ### 1️⃣ Clone the repository
+
 ```bash
 git clone https://github.com/Alyssa-286/PDCompanion.git
 cd PDCompanion
+```
 ````
 
 ### 2️⃣ Create a new branch
@@ -57,9 +59,9 @@ git checkout -b feature/<your-feature-name>
 
 ### 3️⃣ Make your changes
 
-* Follow folder structure and naming conventions.
-* Write clear, commented, and modular code.
-* Commit frequently with short, descriptive messages.
+- Follow folder structure and naming conventions.
+- Write clear, commented, and modular code.
+- Commit frequently with short, descriptive messages.
 
 ```bash
 git add .
@@ -86,22 +88,22 @@ All contributions go through a PR and review.
 
 ## ✅ Code Review Rules
 
-* PRs require **at least one approval** (Alyssa).
-* Fix any issues raised during review.
-* Once approved, your PR will be merged.
+- PRs require **at least one approval** (Alyssa).
+- Fix any issues raised during review.
+- Once approved, your PR will be merged.
 
 ---
 
 ## 🧠 Coding Conventions
 
-* Use **camelCase** for variables and functions.
-* Use **PascalCase** for React components.
-* Keep commits atomic (1 feature or fix per commit).
-* Write meaningful commit messages:
+- Use **camelCase** for variables and functions.
+- Use **PascalCase** for React components.
+- Keep commits atomic (1 feature or fix per commit).
+- Write meaningful commit messages:
 
-  * ✅ `feat: added BLE data handler`
-  * ✅ `fix: corrected sensor calibration formula`
-  * ❌ `update file` or `stuff done`
+  - ✅ `feat: added BLE data handler`
+  - ✅ `fix: corrected sensor calibration formula`
+  - ❌ `update file` or `stuff done`
 
 ---
 
@@ -164,9 +166,9 @@ npm run dev
 
 ## 💬 Communication Guidelines
 
-* Discuss all major changes in the **Issues** tab first.
-* Be respectful and keep code comments professional.
-* If stuck, tag Alyssa in your PR for clarification.
+- Discuss all major changes in the **Issues** tab first.
+- Be respectful and keep code comments professional.
+- If stuck, tag Alyssa in your PR for clarification.
 
 ---
 
@@ -178,3 +180,4 @@ It’s a chance to **improve real lives** through IoT + AI innovation ❤️
 ```
 
 
+```
